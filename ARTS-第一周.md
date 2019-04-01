@@ -47,7 +47,21 @@ class Solution {
 
 
 ## Review
+### [Why Test Driven Development (TDD) is the Best Way for Robust Coding.](https://medium.com/swlh/why-test-driven-development-tdd-is-the-best-way-for-robust-coding-a1821de51e19)
+文章主要从作者自身使用实践的角度出发，介绍了测试驱动开发（TDD，即Test Driven Development）对开发健壮代码的好处，总结起来主要有以下四点：
+* 可以放心修复或优化代码，而不用担心把系统改坏
+* 该模式的特性即强制性地产生了最低程度的开发文档
+* 促使进行更好的设计
+* 最佳的代码开发实践
 
+在我有限的开发经历中，还未有机会在实际工作中见识TDD的魅力，但作者的文章的确引起了我很大的兴趣，唯一的问题是实现起来是否容易。  
+
+个人理解只有对需求的理解非常透彻，且需求不太会变的情况下才适合执行这种方式，而这个要求在实际工作中本就是极难实现的。  
+
+再一个业务的复杂性问题，正如文章中所说，TDD可以优化设计，天然地会要求系统各模块之间没有耦合，但如果是一个比较复杂的系统，各个模块之间
+就是需要相互依赖的，那么TDD实现起来估计也会不太容易。  
+
+不过这种模式绝对是值得探索深究一下的。
 
 ## Tip
 
