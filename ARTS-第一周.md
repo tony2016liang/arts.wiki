@@ -12,7 +12,9 @@
 
 ### 解题
 思路：由于默认只有唯一解，且是两数的和等于目标值，所以不用考虑得很复杂。前面加了对数组长度的判断，后面用了2层for循环，感觉应该还有更好的方法，暂时没深究
-``class Solution {
+
+`
+class Solution {
     public int[] twoSum(int[] nums, int target) {
         if(nums.length == 0) {
             return null;
@@ -41,6 +43,7 @@
     }
     
 }
+`
 
 ## Review
 
