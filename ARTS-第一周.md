@@ -1,6 +1,6 @@
 ## ARTS 第一周
 
-## 每周完成一个ARTS： 每周至少做一个 leetcode 的算法题、阅读并点评至少一篇英文技术文章、学习至少一个技术技巧、分享一篇有观点和思考的技术文章。（也就是 Algorithm、Review、Tip、Share 简称ARTS）
+> 每周完成一个ARTS： 每周至少做一个 leetcode 的算法题、阅读并点评至少一篇英文技术文章、学习至少一个技术技巧、分享一篇有观点和思考的技术文章。（也就是 Algorithm、Review、Tip、Share 简称ARTS）
 
 ## Algorithm
 ### [LeetCode - 1.Two Sum](https://leetcode.com/problems/two-sum/)
@@ -13,7 +13,7 @@
 ### 解题
 思路：由于默认只有唯一解，且是两数的和等于目标值，所以不用考虑得很复杂。前面加了对数组长度的判断，后面用了2层for循环，感觉应该还有更好的方法，暂时没深究
 
-`
+(```)
 class Solution {
     public int[] twoSum(int[] nums, int target) {
         if(nums.length == 0) {
@@ -43,7 +43,7 @@ class Solution {
     }
     
 }
-`
+(```)
 
 ## Review
 
