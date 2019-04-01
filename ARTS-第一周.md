@@ -10,6 +10,38 @@
 由于 nums[0] + nums[1] = 2 + 7 = 9,
 所以返回 [0, 1].
 
+### 解题
+思路：由于默认只有唯一解，且是两数的和等于目标值，所以不用考虑得很复杂。前面加了对数组长度的判断，后面用了2层for循环，感觉应该还有更好的方法，暂时没深究
+`class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        if(nums.length == 0) {
+            return null;
+        }
+        
+        if(nums.length == 1) {
+            if(nums[0] == target) {
+                return nums;
+            } else {
+                return null;
+            }
+        }
+        
+        int[] result = new int[2];
+        for(int i=0; i < nums.length; i++) {
+            for(int j = i+1; j < nums.length; j++) {
+                if(nums[i] + nums[j] == target) {
+                    result[0] = i;
+                    result[1] = j;
+                    break;
+                }
+            }
+        }
+        
+        return result;
+    }
+    
+}`
+
 ## Review
 
 ## Tip
