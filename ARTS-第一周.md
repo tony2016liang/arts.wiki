@@ -64,7 +64,15 @@ class Solution {
 不过这种模式绝对是值得探索深究一下的。
 
 ## Tip
+分享一个工作中遇到的关于MySql的Group By语句的一个小坑。  
 
+就是某天发现有一段在开发环境运行良好的sql语句到了测试环境突然不能运行了，看了报错的原因，里面有“this is incompatible with sql_mode=only_full_group_by”的字样，百度之后，发现是mysql在5.7版本之后，都默认了sql_model=only_full_group_by，而这种模式
+的要求就是SELECT后面接的列必须被GROUP BY后面接的列所包含，否则就是不合法的。而开发环境用的是5.7之前的版本，所以没问题。 
+
+针对这个问题，网上的解决办法都是直接修改sql_model，但是我们的测试环境不能随便改参数，所以这个方法不适合。最后的办法就是改sql语句，
+在满足这个要求的基础上，又达到业务的需求。
+
+谨在此记录一下，后续group by使用时注意。
 
 ## Share
 
