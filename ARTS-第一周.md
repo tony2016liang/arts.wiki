@@ -75,5 +75,9 @@ class Solution {
 谨在此记录一下，后续group by使用时注意。
 
 ## Share
+### [java并发编程之ConcurrentHashMap](https://www.jianshu.com/p/9c713de7bbdb)
 
+虽从事开发有一段时间了，但对并发编程仍然是有点模糊，更不要说其底层实现。最近工作中正好有需要用到ConcurrentHashMap，然后发现这篇
+博文介绍得比较条理清晰和通俗易懂，虽然不能通过这篇博文就透彻理解ConcurrentHashMap的底层实现，但大致的原理是懂了的。借此机会分享
+出来，也算给自己mark一下，后续有需要再来翻看。
 
