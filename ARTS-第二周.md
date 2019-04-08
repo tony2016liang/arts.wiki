@@ -3,49 +3,140 @@
 > ### 每周完成一个ARTS： 每周至少做一个 leetcode 的算法题、阅读并点评至少一篇英文技术文章、学习至少一个技术技巧、分享一篇有观点和思考的技术文章。（也就是 Algorithm、Review、Tip、Share 简称ARTS）  
 
 ## Algorithm
-### [LeetCode - 1.Two Sum](https://leetcode.com/problems/two-sum/)
-给定一个int类型的数组和一个target目标值，返回2个索引值，这两个索引值所代表的该数组中的两个值的和等于target值。默认只有唯一解。
-例如：
-给定数组 nums = [2, 7, 11, 15], 给定目标值target = 9,
-由于 nums[0] + nums[1] = 2 + 7 = 9,
-所以返回 [0, 1].
+### [LeetCode - 7.Reverse Integer](https://leetcode.com/problems/reverse-integer/)
+Given a 32-bit signed integer, reverse digits of an integer.
 
-### 解题
-思路：由于默认只有唯一解，且是两数的和等于目标值，所以不用考虑得很复杂。前面加了对数组长度的判断，后面用了2层for循环，感觉应该还有更好的方法，暂时没深究
+### 解题思路：先判断正负，然后从低位到高位循环处理每一位数，代码如下
 
 ```
 class Solution {
-    public int[] twoSum(int[] nums, int target) {
-        if(nums.length == 0) {
-            return null;
+    public int reverse(int x) {
+        //判断正负
+        int flag = 0;
+        if (x > 0) {
+            flag = 1;            
+        } else if (x < 0) {
+            flag = -1;
+            x = -x;
+        } else {
+            return flag;
         }
         
-        if(nums.length == 1) {
-            if(nums[0] == target) {
-                return nums;
-            } else {
-                return null;
+        //被除数每次*10，当被除数>原数，循环退出
+        //步骤就是从低位到高位每次处理一位，最后要判断正负
+        int result = 0;
+        for (int i = 1; ; i *= 10) {
+            if (i > x) {
+                break;
             }
+            int temp = x/i%10; 
+            
+            result = result * 10 + temp;
         }
         
-        int[] result = new int[2];
-        for(int i=0; i < nums.length; i++) {
-            for(int j = i+1; j < nums.length; j++) {
-                if(nums[i] + nums[j] == target) {
-                    result[0] = i;
-                    result[1] = j;
-                    break;
-                }
-            }
-        }
+        return flag > 0 ? result : -result;
         
-        return result;
+        //int ge = x % 10;个位
+        //int shi = x / 10 % 10;十位
+        //int bai = x / 100 % 10;百位
+        
     }
-    
 }
 ```
-
-
+但是这个代码只是自测的时候没看出问题，一旦提交，就报了如下异常
+```
+java.lang.ArithmeticException: / by zero
+  at line 21, Solution.reverse
+  at line 85, MainClass.main
+```
+后来分析了自己的代码，最关键参考了下答案的算法，知道应该是自己没有判断int范围造成的，于是代码改成如下
+```
+class Solution {
+    public int reverse(int x) {
+        //判断正负
+        int flag = 0;
+        if (x > 0) {
+            flag = 1;            
+        } else if (x < 0) {
+            flag = -1;
+            x = -x;
+        } else {
+            return flag;
+        }
+        
+        //被除数每次*10，当被除数>原数，循环退出
+        //步骤就是从低位到高位每次处理一位，最后要判断正负
+        int result = 0;
+        for (int i = 1; ; i *= 10) {
+            if (i > x) {
+                break;
+            }
+            int temp = x/i%10; 
+            if (result > Integer.MAX_VALUE/10 
+                || (result == Integer.MAX_VALUE / 10 && temp > 7)) {
+                return 0;
+            }
+                
+            if (result < Integer.MIN_VALUE/10 
+                || (result == Integer.MIN_VALUE / 10 && temp < -8)) {
+                return 0;
+            }
+            result = result * 10 + temp;
+        }
+        
+        return flag > 0 ? result : -result;
+        
+        //int ge = x % 10;个位
+        //int shi = x / 10 % 10;十位
+        //int bai = x / 100 % 10;百位
+        
+    }
+}
+```
+结果提交时仍然报错，这次不是运行异常，而是得出的答案和预期的不符，原来当输入为-2147483412时，for循环中的第一个if判断条件会进去，然后直接返回0了，而实际上应该返回-2143847412的。但是如果不进行判断，直接执行后面的*10+temp的话，又会int溢出，并报运行时异常。看来答案也是不能随便抄的。
+由于自己没掌握其中的窍门，只能边试边看了，通过加日志调试，代码又调整了一版，
+```
+class Solution {
+    public int reverse(int x) {
+        //判断正负
+        int flag = 0;
+        if (x > 0) {
+            flag = 1;            
+        } else if (x < 0) {
+            flag = -1;
+            x = -x;
+        } else {
+            return flag;
+        }
+        
+        //被除数每次*10，当被除数>原数，循环退出
+        //步骤就是从低位到高位每次处理一位，最后要判断正负
+        int result = 0;
+        for (int i = 1; ; i *= 10) {
+            if (i > x) {
+                break;
+            }
+            int temp = x/i%10; 
+            if (result > Integer.MAX_VALUE/10 
+                || (result == Integer.MAX_VALUE / 10 && temp > 7)) {
+                System.out.print("result:" + result);
+                System.out.print(",i:" + i);
+                System.out.print(",x:" + x);
+                System.out.print(",Integer.MAX_VALUE/10:" + Integer.MAX_VALUE/10);
+                System.out.print(",Integer.MAX_VALUE / 10:" + Integer.MAX_VALUE / 10);
+                break;
+            }
+                            
+            result = result * 10 + temp;
+        }
+        
+        return flag > 0 ? result : -result;
+        
+              
+    }
+}
+```
+这回是针对-2147483412的输入返回了正确的答案，但当提交时还是有了问题，即当输入是1534236469时，期望的返回是0，而我却返回了964632435，所以还是int范围的界定问题没搞定，还是自己的代码有问题。于是，继续搞
 ## Review
 ### [A Study List for Java Developers](https://medium.com/@jianbao.tao/a-study-list-for-java-developers-56a3f35527a5)
 作者从自己的工作实践出发，推荐了JAVA开发者应该学习和关注的领域和方向，简单总结下，详情可看原文。
