@@ -47,21 +47,22 @@ class Solution {
 
 
 ## Review
-### [Why Test Driven Development (TDD) is the Best Way for Robust Coding.](https://medium.com/swlh/why-test-driven-development-tdd-is-the-best-way-for-robust-coding-a1821de51e19)
-文章主要从作者自身使用实践的角度出发，介绍了测试驱动开发（TDD，即Test Driven Development）对开发健壮代码的好处，总结起来主要有以下四点：
-* 可以放心修复或优化代码，而不用担心把系统改坏
-* 该模式的特性即强制性地产生了最低程度的开发文档
-* 促使进行更好的设计
-* 最佳的代码开发实践
+### [A Study List for Java Developers](https://medium.com/@jianbao.tao/a-study-list-for-java-developers-56a3f35527a5)
+作者从自己的工作实践出发，推荐了JAVA开发者应该学习和关注的领域和方向，简单总结下，详情可看原文。
+1. 整洁的代码：在此作者推荐了 _Clean Code_ 和 _Effective Java_ 两本书，而且作者分享了自己训练的方式，那就是通过 _LeetCode_
+2. JDK官方文档：尤其重点推荐了几个重要的部分，如泛型、JavaBeans等
+3. Gradle构建工具
+4. Jetty
+5. Hadoop
+6. Java EE
+7. Spring
+8. Zookeeper
+9. 定位问题的能力：可以先学习怎么在 _Stack Overflow_ 上提问题
 
-在我有限的开发经历中，还未有机会在实际工作中见识TDD的魅力，但作者的文章的确引起了我很大的兴趣，唯一的问题是实现起来是否容易。  
+从中可以看出作者一方面非常重视基础的能力，另一方面对技术的发展特别是大数据和分布式等的重视程度。作为一个开发小白，以上的每一条也都可以作为自己深耕的方向。  
 
-个人理解只有对需求的理解非常透彻，且需求不太会变的情况下才适合执行这种方式，而这个要求在实际工作中本就是极难实现的。  
-
-再一个业务的复杂性问题，正如文章中所说，TDD可以优化设计，天然地会要求系统各模块之间没有耦合，但如果是一个比较复杂的系统，各个模块之间
-就是需要相互依赖的，那么TDD实现起来估计也会不太容易。  
-
-不过这种模式绝对是值得探索深究一下的。
+### [Why Do Arrays Start With Index 0?](https://medium.com/@albertkoz/why-does-array-start-with-index-0-65ffc07cbce8)
+另外分享一个有趣的小知识点，关于为什么数组下标从0开始的问题，可以点开原文看下。
 
 ## Tip
 分享一个工作中遇到的关于MySql的Group By语句的一个小坑。  
