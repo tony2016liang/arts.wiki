@@ -6,7 +6,8 @@
 ### [LeetCode - 7.Reverse Integer](https://leetcode.com/problems/reverse-integer/)
 Given a 32-bit signed integer, reverse digits of an integer.
 
-### 解题思路：先判断正负，然后从低位到高位循环处理每一位数，代码如下
+### 解题思路：  
+先判断正负，然后从低位到高位循环处理每一位数，代码如下：
 
 ```
 class Solution {
@@ -49,7 +50,7 @@ java.lang.ArithmeticException: / by zero
   at line 21, Solution.reverse
   at line 85, MainClass.main
 ```
-后来分析了自己的代码，最关键参考了下答案的算法，知道应该是自己没有判断int范围造成的，于是代码改成如下
+后来分析了自己的代码，最关键参考了下答案的算法，知道应该是自己没有判断int范围造成的，于是代码改成如下：
 ```
 class Solution {
     public int reverse(int x) {
@@ -94,7 +95,7 @@ class Solution {
 }
 ```
 结果提交时仍然报错，这次不是运行异常，而是得出的答案和预期的不符，原来当输入为-2147483412时，for循环中的第一个if判断条件会进去，然后直接返回0了，而实际上应该返回-2143847412的。但是如果不进行判断，直接执行后面的*10+temp的话，又会int溢出，并报运行时异常。看来答案也是不能随便抄的。
-由于自己没掌握其中的窍门，只能边试边看了，通过加日志调试，代码又调整了一版，
+由于自己没掌握其中的窍门，只能边试边看了，通过加日志调试，代码又调整了一版：
 ```
 class Solution {
     public int reverse(int x) {
@@ -136,7 +137,71 @@ class Solution {
     }
 }
 ```
-这回是针对-2147483412的输入返回了正确的答案，但当提交时还是有了问题，即当输入是1534236469时，期望的返回是0，而我却返回了964632435，所以还是int范围的界定问题没搞定，还是自己的代码有问题。于是，继续搞
+这回是针对-2147483412的输入返回了正确的答案，但当提交时还是有了问题，即当输入是1534236469时，期望的返回是0，而我却返回了964632435，所以还是int范围的界定问题没搞定，还是自己的代码有问题。于是，继续搞。  
+
+在改的过程中，我意识到也许自己一开始的思路就是有点问题的，因为对于负值来说，改成正值可能更易于理解，但对于计算和判断边界值反而有点麻烦。另外我采用的循环判断条件也有点别扭，而且采用这种方式的话不光要考虑待输出的数的边界问题，还要考虑判断条件中i的边界问题，否则也会造成返回值和预期不符。总而言之，几经修改，总算是通过校验，提交成功，最终代码如下：
+```
+class Solution {
+    public int reverse(int x) {
+        //判断正负
+        int flag = 0;
+        if (x > 0) {
+            flag = 1;            
+        } else if (x < 0) {
+            flag = -1;
+            x = -x;
+        } else {
+            return flag;
+        }
+        
+        //被除数每次*10，当被除数>原数，循环退出
+        //步骤就是从低位到高位每次处理一位，最后要判断正负
+        int result = 0;
+        for (long i = 1L; ; i *= 10) {
+            if (i > x) {
+                break;
+            }
+            int ti = (int)i;
+            int temp = x / ti % 10; 
+            if (result > Integer.MAX_VALUE/10 
+                || (result == Integer.MAX_VALUE / 10 && temp > 7)) {
+                if (flag > 0) {
+                    return 0;
+                } else {
+                    if (-result < Integer.MIN_VALUE/10 
+                       || (- result == Integer.MIN_VALUE/10 && temp > 8)) {
+                        return 0;
+                    }
+                }
+            }
+                            
+            result = result * 10 + temp;
+        }
+        
+        return flag > 0 ? result : -result;
+        
+              
+    }
+}
+```
+耗时1ms，占用内存32.3MB，超过了100%的针对该问题的java算法，看来可优化的空间还很大。
+另附上系统给出的标准答案，如下：
+```
+class Solution {
+    public int reverse(int x) {
+        int rev = 0;
+        while (x != 0) {
+            int pop = x % 10;
+            x /= 10;
+            if (rev > Integer.MAX_VALUE/10 || (rev == Integer.MAX_VALUE / 10 && pop > 7)) return 0;
+            if (rev < Integer.MIN_VALUE/10 || (rev == Integer.MIN_VALUE / 10 && pop < -8)) return 0;
+            rev = rev * 10 + pop;
+        }
+        return rev;
+    }
+}
+```
+
 ## Review
 ### [A Study List for Java Developers](https://medium.com/@jianbao.tao/a-study-list-for-java-developers-56a3f35527a5)
 作者从自己的工作实践出发，推荐了JAVA开发者应该学习和关注的领域和方向，简单总结下，详情可看原文。
