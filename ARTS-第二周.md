@@ -167,9 +167,7 @@ class Solution {
 谨在此记录一下，后续group by使用时注意。
 
 ## Share
-### [JAVA深入研究——Method的Invoke方法。](https://www.cnblogs.com/onlywujun/p/3519037.html)
+### [java int溢出总结](https://njucz.github.io/2017/08/16/java-int%E6%BA%A2%E5%87%BA%E6%80%BB%E7%BB%93/)
 
-虽从事开发有一段时间了，但对并发编程仍然是有点模糊，更不要说其底层实现。最近工作中正好有需要用到ConcurrentHashMap，然后发现这篇
-博文介绍得比较条理清晰和通俗易懂，虽然不能通过这篇博文就透彻理解ConcurrentHashMap的底层实现，但大致的原理是懂了的。借此机会分享
-出来，也算给自己mark一下，后续有需要再来翻看。
+由之前的算法题意识到了自己缺漏的一个知识点，关于int类型数据的范围问题，以及溢出时的处理问题，以上文章即分享了关于此问题的一些知识。
 
